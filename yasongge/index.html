@@ -25,62 +25,76 @@
   .info dl{display:grid;grid-template-columns:82px 1fr;margin:0;font-size:12px;row-gap:6px}
   .info dt{color:#7d887c}.info dd{margin:0;color:#24372b}
   .info h3{font-size:12px;margin:14px 0 5px;letter-spacing:.06em;color:#536358}
+  .total-line{font-size:11px;color:#6b796c;margin:0 0 8px;letter-spacing:.02em}
+  .bld-tabs{display:flex;gap:5px;margin:0 0 11px}
+  .bld-tabs button{flex:1;border:1px solid rgba(28,45,36,.16);background:transparent;color:#536358;border-radius:999px;padding:5px 0;font:600 12px var(--sans);cursor:pointer}
+  .bld-tabs button.active{background:#263c2e;border-color:#263c2e;color:#f6edda}
   .types{list-style:none;padding:0;margin:0;font-size:12px}
-  .types li{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid rgba(28,45,36,.1)}
-  .types b{flex:none;width:62px;color:#8b5f2b}
+  .types li{display:flex;align-items:flex-start;gap:7px;padding:6px 5px;border-bottom:1px solid rgba(28,45,36,.1);cursor:pointer;border-radius:7px}
+  .types li:hover{background:rgba(217,173,104,.1)}
+  .types li b{flex:none;width:17px;color:#8b5f2b}
+  .types li span{flex:none;width:75px;color:#21362b}
+  .types li small{font-size:10px;line-height:1.35;color:#6e7b6e;text-align:right;margin-left:auto}
+  .types li.unknown{cursor:default;color:#6e7b6e;display:block}
   .note{font-size:10px;line-height:1.55;color:#6e7b6e;border-top:1px solid rgba(28,45,36,.12);padding-top:8px;margin:12px 0 0}
   .back{position:absolute;left:28px;bottom:75px;z-index:5;display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border:1px solid rgba(217,173,104,.45);border-radius:999px;background:rgba(7,18,14,.86);color:#f2e6ca;text-decoration:none;font-size:13px;letter-spacing:.04em;backdrop-filter:blur(8px);pointer-events:auto}
   .back:hover{background:var(--paper);color:#1b2d23}
   .hint{position:absolute;right:28px;bottom:28px;margin:0;z-index:4;color:#aebba9;font-size:11px;letter-spacing:.04em}
-  .tower-label{padding:3px 7px;border-radius:999px;background:rgba(10,24,18,.78);border:1px solid rgba(255,240,205,.35);color:#ffeec6;font-size:11px;letter-spacing:.04em;white-space:nowrap}
+  .tower-label{appearance:none;font-family:var(--sans);cursor:pointer;pointer-events:auto;padding:4px 8px;border-radius:999px;background:rgba(10,24,18,.82);border:1px solid rgba(255,240,205,.35);color:#ffeec6;font-size:11px;letter-spacing:.04em;white-space:nowrap}
+  .tower-label:hover,.tower-label.active{background:#f7f2e8;color:#1e3127;border-color:#f7f2e8}
   .ghost-link,.section-label{font-family:var(--sans);white-space:nowrap}
   .ghost-link{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid rgba(243,231,198,.45);border-radius:999px;background:rgba(7,18,14,.84);color:#e9ddc3;text-decoration:none;pointer-events:auto}
   .ghost-link b{font-size:14px;letter-spacing:.06em}.ghost-link span{font-size:10px;color:#b4bda8}
   .ghost-link:hover{background:var(--paper);color:#203126}.ghost-link:hover span{color:#5a695b}
   .section-label{padding:4px 9px;border:1px solid rgba(255,240,205,.3);border-radius:999px;background:rgba(7,18,14,.72);color:#f4e8cd;font-size:11px;letter-spacing:.03em}
+  .plan-modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;background:rgba(4,12,9,.86)}
+  .plan-modal[hidden]{display:none}
+  .plan-card{position:relative;max-width:min(94vw,940px);max-height:94vh;padding:14px 14px 12px;border-radius:14px;background:var(--paper);color:#1c2e25;box-shadow:0 30px 90px rgba(0,0,0,.5);display:flex;flex-direction:column;pointer-events:auto}
+  .plan-card img{display:block;max-width:100%;max-height:78vh;object-fit:contain;border-radius:6px;background:#fff}
+  .plan-cap{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 2px 0;font-size:12px}
+  .plan-cap b{color:#21362b;font-size:14px}.plan-cap span{color:#6e7b6e;font-size:11px;text-align:right}
+  .plan-close{position:absolute;right:10px;top:8px;z-index:2;width:34px;height:34px;border:1px solid rgba(28,45,36,.25);border-radius:50%;background:#f7f2e8;color:#21362b;font-size:23px;line-height:1;cursor:pointer}
   @media(max-width:760px){
     .topbar{padding:11px 14px}.brand-en,.crumb{display:none}.brand-cn{font-size:17px}
     .hero{left:16px;top:75px}h1{font-size:42px}
     .tower-label,.section-label,.ghost-link{display:none!important}
-    .info{right:12px;left:12px;top:auto;bottom:74px;width:auto;max-height:36vh;padding:12px 13px}
+    .info{right:12px;left:12px;top:auto;bottom:74px;width:auto;max-height:40vh;padding:12px 13px}
     .back{left:14px;bottom:22px;padding:8px 12px;font-size:12px}.hint{display:none}
+    .plan-card{padding:10px}.plan-cap{display:block}.plan-cap span{display:block;text-align:left;margin-top:3px}
   }
 </style>
 </head>
 <body>
-<canvas id="scene" tabindex="0" aria-label="雅颂阁 B1 到 B5 白模预览"></canvas>
+<canvas id="scene" tabindex="0" aria-label="雅颂阁 B1 到 B5 三维楼体"></canvas>
 <div id="stage">
   <nav class="topbar">
     <a class="brand" href="../index.html" aria-label="返回金廊楼盘图册">
       <span class="seal">雅</span><span class="brand-cn">金廊楼盘图册</span><span class="brand-en">JINLANG PROPERTY ATLAS</span>
     </a>
-    <span class="crumb">雅颂阁 · 白模预览</span>
+    <span class="crumb">雅颂阁 · 3D 楼体</span>
   </nav>
   <header class="hero">
     <p class="eyebrow">KERRY CENTRE · B-2</p>
     <h1>雅颂阁</h1>
     <p>青年大街129号 · 嘉里中心三期住宅</p>
-    <p class="badge">白模预览 · 资料核对中</p>
+    <p class="badge">3D 楼体预览 · 户型参考</p>
   </header>
   <aside class="info">
-    <h2>B1–B5 新建住宅</h2>
-    <dl>
-      <dt>总规划</dt><dd>B1–B10 共10栋 · 1032户</dd>
-      <dt>位置</dt><dd>雅颂居西侧 · 青年大街东侧</dd>
-      <dt>本次新建</dt><dd>B1、B2 为 40F；B3、B4、B5 为 41F</dd>
-      <dt>建筑高度</dt><dd>最高点 130.10–133.70m</dd>
-      <dt>地块</dt><dd>嘉里中心 B-2 地块</dd>
-    </dl>
+    <p class="total-line">B1–B10 共10栋 · 1032户</p>
+    <div class="bld-tabs" id="bldTabs" role="group" aria-label="选择楼栋"></div>
+    <h2 id="infoTitle">B1 · 40F</h2>
+    <dl id="infoFacts"></dl>
     <h3>户型参考（待复核）</h3>
-    <ul class="types">
-      <li><b>118–126㎡</b><span>2室2厅2卫 · C · B1/B4 东边户</span></li>
-      <li><b>174–183㎡</b><span>3室2厅2卫 · B · B1/B4 中间户</span></li>
-      <li><b>177–184㎡</b><span>3室2厅2卫 · A · B1/B4 西边户</span></li>
-      <li><b>183–193㎡</b><span>3室2厅2卫 · B′ · B1/B4 中间户</span></li>
-      <li><b>300–320㎡</b><span>大平层 · B3 · 房型口径待复核</span></li>
-    </ul>
-    <p class="note">总户数已按逐栋预售数据核对为 1032 户。完整 3D 模型、逐户面积与原图仍在核对，白模仅作位置导航。</p>
+    <ul class="types" id="typeList"></ul>
+    <p class="note">总户数已按逐栋预售数据核对为 1032 户。户型面积来自公开资料，逐户面积与原图仍在核对。</p>
   </aside>
+  <div class="plan-modal" id="planModal" hidden>
+    <div class="plan-card" role="dialog" aria-modal="true" aria-label="户型图">
+      <button class="plan-close" id="planClose" type="button" aria-label="关闭户型图">×</button>
+      <img id="planImage" alt="">
+      <div class="plan-cap"><b id="planName"></b><span id="planMeta"></span></div>
+    </div>
+  </div>
   <a class="back" href="../index.html">← 返回雅颂居</a>
   <p class="hint">拖动旋转 · 滚轮缩放 · 右键平移</p>
 </div>
