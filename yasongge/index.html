@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雅颂阁 · 金廊楼盘图册</title>
+<style>
+  :root{--ink:#eff0e3;--muted:#aebba9;--gold:#d9ad68;--paper:#f7f2e8;--line:rgba(217,173,104,.28);--sans:"Microsoft YaHei","PingFang SC",Arial,sans-serif;--serif:"Songti SC","STSong",SimSun,serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1813;color:var(--ink);font-family:var(--sans)}
+  #stage{position:fixed;inset:0;pointer-events:none}
+  #scene{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+  .topbar{position:absolute;left:0;right:0;top:0;height:68px;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:linear-gradient(to bottom,rgba(7,17,13,.95),rgba(7,17,13,.55),transparent);pointer-events:none}
+  .brand{display:flex;align-items:center;gap:12px;color:#eaddc1;text-decoration:none;pointer-events:auto}
+  .seal{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(217,173,104,.35);color:var(--gold);border-radius:5px;font:20px var(--serif)}
+  .brand-cn{font:20px var(--serif);letter-spacing:.16em}.brand-en{font-size:10px;color:#a69d83;letter-spacing:.18em}
+  .crumb{font-size:12px;letter-spacing:.08em;color:#aebba9}
+  .hero{position:absolute;left:30px;top:93px;z-index:4;pointer-events:none;text-shadow:0 3px 22px rgba(0,0,0,.45)}
+  .eyebrow{font-size:11px;letter-spacing:.18em;color:var(--gold);margin:0 0 7px}
+  h1{font:54px/1.1 var(--serif);font-weight:500;letter-spacing:.08em;margin:0}
+  .hero p{font-size:13px;color:#d7cdb6;margin:12px 0 0}
+  .badge{display:inline-block;margin-top:12px!important;padding:5px 10px;border:1px solid var(--line);border-radius:999px;font-size:11px!important;color:#ead4a2!important;letter-spacing:.08em}
+  .info{position:absolute;right:24px;top:88px;z-index:4;width:330px;max-height:calc(100% - 185px);overflow:auto;padding:16px 17px 13px;background:var(--paper);color:#1c2e25;border:1px solid rgba(28,45,36,.15);border-radius:14px;box-shadow:0 20px 55px rgba(0,0,0,.32);pointer-events:auto}
+  .info h2{font:19px var(--serif);margin:0 0 10px;font-weight:600;letter-spacing:.04em}
+  .info dl{display:grid;grid-template-columns:82px 1fr;margin:0;font-size:12px;row-gap:6px}
+  .info dt{color:#7d887c}.info dd{margin:0;color:#24372b}
+  .info h3{font-size:12px;margin:14px 0 5px;letter-spacing:.06em;color:#536358}
+  .types{list-style:none;padding:0;margin:0;font-size:12px}
+  .types li{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid rgba(28,45,36,.1)}
+  .types b{flex:none;width:62px;color:#8b5f2b}
+  .note{font-size:10px;line-height:1.55;color:#6e7b6e;border-top:1px solid rgba(28,45,36,.12);padding-top:8px;margin:12px 0 0}
+  .back{position:absolute;left:28px;bottom:75px;z-index:5;display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border:1px solid rgba(217,173,104,.45);border-radius:999px;background:rgba(7,18,14,.86);color:#f2e6ca;text-decoration:none;font-size:13px;letter-spacing:.04em;backdrop-filter:blur(8px);pointer-events:auto}
+  .back:hover{background:var(--paper);color:#1b2d23}
+  .hint{position:absolute;right:28px;bottom:28px;margin:0;z-index:4;color:#aebba9;font-size:11px;letter-spacing:.04em}
+  .tower-label{padding:3px 7px;border-radius:999px;background:rgba(10,24,18,.78);border:1px solid rgba(255,240,205,.35);color:#ffeec6;font-size:11px;letter-spacing:.04em;white-space:nowrap}
+  .ghost-link,.section-label{font-family:var(--sans);white-space:nowrap}
+  .ghost-link{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid rgba(243,231,198,.45);border-radius:999px;background:rgba(7,18,14,.84);color:#e9ddc3;text-decoration:none;pointer-events:auto}
+  .ghost-link b{font-size:14px;letter-spacing:.06em}.ghost-link span{font-size:10px;color:#b4bda8}
+  .ghost-link:hover{background:var(--paper);color:#203126}.ghost-link:hover span{color:#5a695b}
+  .section-label{padding:4px 9px;border:1px solid rgba(255,240,205,.3);border-radius:999px;background:rgba(7,18,14,.72);color:#f4e8cd;font-size:11px;letter-spacing:.03em}
+  @media(max-width:760px){
+    .topbar{padding:11px 14px}.brand-en,.crumb{display:none}.brand-cn{font-size:17px}
+    .hero{left:16px;top:75px}h1{font-size:42px}
+    .tower-label,.section-label,.ghost-link{display:none!important}
+    .info{right:12px;left:12px;top:auto;bottom:74px;width:auto;max-height:36vh;padding:12px 13px}
+    .back{left:14px;bottom:22px;padding:8px 12px;font-size:12px}.hint{display:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="scene" tabindex="0" aria-label="雅颂阁 B1 到 B5 白模预览"></canvas>
+<div id="stage">
+  <nav class="topbar">
+    <a class="brand" href="../index.html" aria-label="返回金廊楼盘图册">
+      <span class="seal">雅</span><span class="brand-cn">金廊楼盘图册</span><span class="brand-en">JINLANG PROPERTY ATLAS</span>
+    </a>
+    <span class="crumb">雅颂阁 · 白模预览</span>
+  </nav>
+  <header class="hero">
+    <p class="eyebrow">KERRY CENTRE · B-2</p>
+    <h1>雅颂阁</h1>
+    <p>青年大街129号 · 嘉里中心三期住宅</p>
+    <p class="badge">白模预览 · 资料核对中</p>
+  </header>
+  <aside class="info">
+    <h2>B1–B5 新建住宅</h2>
+    <dl>
+      <dt>位置</dt><dd>雅颂居西侧 · 青年大街东侧</dd>
+      <dt>楼栋</dt><dd>B1、B2 为 40F；B3、B4、B5 为 41F</dd>
+      <dt>建筑高度</dt><dd>最高点 130.10–133.70m</dd>
+      <dt>地块</dt><dd>嘉里中心 B-2 地块</dd>
+    </dl>
+    <h3>户型参考（待复核）</h3>
+    <ul class="types">
+      <li><b>118–126㎡</b><span>2室2厅2卫 · C · B1/B4 东边户</span></li>
+      <li><b>174–183㎡</b><span>3室2厅2卫 · B · B1/B4 中间户</span></li>
+      <li><b>177–184㎡</b><span>3室2厅2卫 · A · B1/B4 西边户</span></li>
+      <li><b>183–193㎡</b><span>3室2厅2卫 · B′ · B1/B4 中间户</span></li>
+      <li><b>300㎡</b><span>5室2厅5卫 · D · 楼栋待核实</span></li>
+    </ul>
+    <p class="note">完整 3D 模型、逐户面积与原图仍在核对，白模仅作位置导航。总户数待核实，暂不写死。</p>
+  </aside>
+  <a class="back" href="../index.html">← 返回雅颂居</a>
+  <p class="hint">拖动旋转 · 滚轮缩放 · 右键平移</p>
+</div>
+<script src="yasongge.bundle.js"></script>
+</body>
+</html>
